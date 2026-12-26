@@ -1,10 +1,25 @@
-**If you like this repo, consider forking it and starring it instead of cloning**
+# Alexander Dsouza — Personal Portfolio (`moijes12.github.io`)
 
-## About this repository
+Retro-futuristic **Developer RPG / Quest Board** portfolio with an instant flat **Recruiter / ATS Mode**, built with React 19, TypeScript, and Vite, deployed automatically to GitHub Pages via GitHub Actions.
 
-This repo contains the code for my [personal site](https://moijes12.github.io) . 
+## Architecture
 
-## Why did I build this ?
-Earlier I made use of [jekyll](https://jekyllrb.com/) to build my site. But I wanted more control of my site. So I learnt some front-end programming using the resources available on [Udacity](https://www.udacity.com) (which I think has great content for learning front-end development). I then built up this single page site slowly with whatever freetime I had.
+- **Centralized Content:** All profile, skills, projects/OSS quests, experience timeline, achievements, and SEO notes live in `src/data/portfolioData.ts`.
+- **Interactive Zones:** Spawn Point (Hero), Skill Tree (with cross-highlighting against projects and roles), Quest Log (with accessible detail dossiers and pipeline architecture view), Campaign Timeline (expandable architecture notes & promotion ladder), and Comms Beacon (direct DOM contact with one-click copy).
+- **Recruiter / ATS Mode:** One-click HUD toggle (or press `R`, or append `?mode=ats`) renders a zero-motion, high-contrast, print-ready executive resume layout.
+- **Technical SEO:** Semantic HTML5, canonical URL, OpenGraph & Twitter Cards (`public/og-image.jpg`), valid `schema.org/Person` JSON-LD, `public/robots.txt`, and `public/sitemap.xml`.
 
-Big thanks to [shishiranshuman](https://github.com/shishiranshuman) and [Prayag](https://github.com/prayagchoraria) who guided me along the way.
+## Local Development
+
+```bash
+npm install
+npm run dev
+npm run typecheck
+npm run build
+```
+
+## Deployment
+
+Pushes to `master` trigger `.github/workflows/deploy.yml`, which runs typechecking, builds `dist/`, and deploys to GitHub Pages.
+
+> **One-time repo setting:** In GitHub → Settings → Pages, set **Source** to **GitHub Actions**.
